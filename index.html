@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portale Regolamento Elicotteristi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigazione regolamento">
+        <a class="brand" href="#panoramica" aria-label="Torna alla panoramica">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M7 24h34M19 12v24M14 31h16M34 20l8-3-4 7 4 7-8-3" />
+              <path d="M13 24c0-5 4-9 11-9 6 0 10 4 10 9s-4 9-10 9c-7 0-11-4-11-9Z" />
+            </svg>
+          </span>
+          <span>
+            <strong>Reparto</strong>
+            <small>Elicotteristi</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a href="#aggiornamento" data-nav="aggiornamento">Aggiornamento</a>
+          <a href="#codici-radio" data-nav="codici-radio">Codici radio</a>
+          <a href="#procedure" data-nav="procedure">Procedure</a>
+          <a href="#ronde" data-nav="ronde">Ronde</a>
+          <a href="#addestramenti" data-nav="addestramenti">Addestramenti</a>
+          <a href="#gerarchia" data-nav="gerarchia">Gerarchia</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-label">Radio ufficiale</span>
+          <strong>5.25</strong>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Portale operativo</p>
+            <h1>Regolamento Elicotteristi</h1>
+          </div>
+
+          <div class="topbar-actions" aria-label="Strumenti regolamento">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16.5 16.5 4 4"></path>
+              </svg>
+              <input id="searchInput" type="search" placeholder="Cerca nel regolamento" autocomplete="off" />
+            </label>
+            <button class="tool-button" type="button" data-action="print" title="Stampa regolamento">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6"></path>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <path d="M6 14h12v7H6z"></path>
+              </svg>
+              <span>Stampa</span>
+            </button>
+            <a class="tool-button" href="assets/regolamento-elicotteristi.pdf" target="_blank" rel="noreferrer" title="Apri PDF originale">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M8 13h8M8 17h5"></path>
+              </svg>
+              <span>PDF</span>
+            </a>
+            <button class="icon-button" type="button" data-action="clear" title="Pulisci ricerca" aria-label="Pulisci ricerca">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="m19 6-1 15H6L5 6"></path>
+                <path d="M10 11v6M14 11v6"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section id="panoramica" class="overview-section regulation-section" data-section="panoramica">
+          <div class="overview-copy">
+            <p class="status-pill">Aggiornato al 13 maggio 2026</p>
+            <h2>Consulta il regolamento, le scadenze e le procedure di reparto.</h2>
+            <p>
+              Questo portale raccoglie il regolamento ufficiale del Reparto Elicotteristi e integra
+              l'ultima comunicazione operativa sulle prove di volo 1 e 2.
+            </p>
+            <div class="quick-facts" aria-label="Punti chiave">
+              <article>
+                <span>Radio</span>
+                <strong>5.25</strong>
+              </article>
+              <article>
+                <span>Ronde minime</span>
+                <strong>2 / settimana</strong>
+              </article>
+              <article>
+                <span>Prova volo 2</span>
+                <strong>3 x 10 min</strong>
+              </article>
+            </div>
+          </div>
+          <div class="visual-panel" role="img" aria-label="Elicottero in volo su tracciato operativo"></div>
+        </section>
+
+        <div class="filter-bar" aria-label="Filtra sezioni">
+          <button type="button" class="filter-chip is-active" data-filter="all">Tutto</button>
+          <button type="button" class="filter-chip" data-filter="aggiornamento">Aggiornamento</button>
+          <button type="button" class="filter-chip" data-filter="codici-radio">Codici</button>
+          <button type="button" class="filter-chip" data-filter="procedure">Procedure</button>
+          <button type="button" class="filter-chip" data-filter="ronde">Ronde</button>
+          <button type="button" class="filter-chip" data-filter="addestramenti">Addestramenti</button>
+          <button type="button" class="filter-chip" data-filter="gerarchia">Gerarchia</button>
+        </div>
+
+        <p class="no-results" id="noResults" hidden>Nessuna sezione corrisponde alla ricerca.</p>
+
+        <section id="aggiornamento" class="regulation-section alert-section" data-section="aggiornamento">
+          <div class="section-heading">
+            <span class="section-number">Nuovo</span>
+            <div>
+              <p class="eyebrow">Comunicazione importante</p>
+              <h2>Scadenze per prenotazioni e requisiti</h2>
+            </div>
+          </div>
+
+          <div class="alert-grid">
+            <article class="rule-card is-critical">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2 2 20h20L12 2Z"></path>
+                  <path d="M12 9v5M12 17h.01"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Prova di volo 1</h3>
+                <p>
+                  Dal momento in cui il bando viene accettato e i ruoli vengono assegnati,
+                  ogni nuovo membro ha <strong>1 settimana di tempo</strong> per prenotarsi alla prova di volo 1.
+                  In caso contrario verrà rimosso dal percorso.
+                </p>
+              </div>
+            </article>
+
+            <article class="rule-card is-warning">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19V5"></path>
+                  <path d="M4 7h12l-1.5 4L16 15H4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Elicotteristi in Prova</h3>
+                <p>
+                  Gli Elicotteristi in Prova hanno <strong>1 settimana di tempo</strong> per completare
+                  i requisiti di accesso alla prova di volo 2: <strong>3 ronde da 10 minuti ciascuna</strong>.
+                  Il mancato completamento comporta una sanzione disciplinare.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <ol class="timeline" aria-label="Sequenza scadenza prove di volo">
+            <li><span>Bando accettato</span></li>
+            <li><span>Ruoli assegnati</span></li>
+            <li><span>7 giorni disponibili</span></li>
+            <li><span>Prenotazione o provvedimento</span></li>
+          </ol>
+
+          <div class="signatures">
+            <p>Per chiarimenti contattare in privato il Comando Elicotteristi.</p>
+            <div>
+              <span>Firmato</span>
+              <strong>Comandante Phoenix</strong>
+              <strong>Vice Comandante Detroit</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="codici-radio" class="regulation-section" data-section="codici-radio">
+          <div class="section-heading">
+            <span class="section-number">1</span>
+            <div>
+              <p class="eyebrow">Comunicazioni</p>
+              <h2>Codici radio</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            I codici radio servono per comunicare lo stato dell'Eagle e le manovre in corso durante il volo.
+            Devono essere comunicati nella radio elicotteristi durante le ronde e negli eventuali 10-66
+            in cui vengono fatti alzare gli Eagle.
+          </p>
+
+          <div class="radio-strip">
+            <span>Radio sempre attiva</span>
+            <strong>5.25</strong>
+            <em>Rimanere collegati quando si è in volo.</em>
+          </div>
+
+          <div class="code-grid">
+            <article class="code-card">
+              <span>10-30</span>
+              <h3>Decollo</h3>
+            </article>
+            <article class="code-card">
+              <span>10-31</span>
+              <h3>Atterraggio</h3>
+            </article>
+            <article class="code-card">
+              <span>10-35</span>
+              <h3>Atterraggio di emergenza</h3>
+            </article>
+            <article class="code-card">
+              <span>10-32</span>
+              <h3>Standby Eagle al civico</h3>
+              <p>Da usare quando si resta fermi sopra un punto o civico specifico.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="procedure" class="regulation-section" data-section="procedure">
+          <div class="section-heading">
+            <span class="section-number">2</span>
+            <div>
+              <p class="eyebrow">Manovre</p>
+              <h2>Procedure</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            Le procedure riguardano i principali tipi di atterraggio. Verranno spiegate e provate durante
+            le prove di volo 1 e 2.
+          </p>
+
+          <div class="procedure-list">
+            <article class="rule-card">
+              <h3>Atterraggio veloce</h3>
+              <p>Atterraggio eseguito calcolando rapidamente la manovra, senza perdere troppo tempo.</p>
+            </article>
+            <article class="rule-card">
+              <h3>Atterraggio di emergenza</h3>
+              <p>
+                Atterraggio molto rapido da effettuare in situazioni critiche, soprattutto su pianure poco
+                regolari o su palazzi con poco spazio.
+              </p>
+            </article>
+            <article class="rule-card">
+              <h3>Atterraggio morbido</h3>
+              <p>Atterraggio calmo, con più tempo per valutare la distanza dalla superficie e la collisione.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="ronde" class="regulation-section" data-section="ronde">
+          <div class="section-heading">
+            <span class="section-number">3</span>
+            <div>
+              <p class="eyebrow">Attività</p>
+              <h2>Ronde</h2>
+            </div>
+          </div>
+          <div class="split-layout">
+            <div>
+              <p class="section-intro">
+                Le ronde sono il principale indicatore di attività del reparto: mostrano l'impegno
+                personale e permettono di essere valutati per eventuali promozioni.
+              </p>
+              <p>
+                Le ronde possono essere eseguite da tutti gli elicotteristi, ma solo dal ruolo
+                di Elicotterista in su è consentito andare in Eagle da soli.
+              </p>
+            </div>
+            <aside class="callout-panel">
+              <span>Minimo settimanale</span>
+              <strong>2 ronde</strong>
+              <p>Il mancato raggiungimento del minimo durante la settimana comporta sanzioni.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section id="addestramenti" class="regulation-section" data-section="addestramenti">
+          <div class="section-heading">
+            <span class="section-number">4</span>
+            <div>
+              <p class="eyebrow">Formazione</p>
+              <h2>Addestramenti</h2>
+            </div>
+          </div>
+          <p class="section-intro">
+            Gli addestramenti comprendono le prove di volo e gli addestramenti congiunti con il reparto Merryweather.
+          </p>
+
+          <div class="training-grid">
+            <article class="rule-card">
+              <span class="tag">Prova 1</span>
+              <h3>Accesso a Elicotterista in Prova</h3>
+              <p>
+                La prova di volo 1 introduce le basi del volo e le conoscenze necessarie per iniziare
+                il percorso nel reparto.
+              </p>
+            </article>
+            <article class="rule-card">
+              <span class="tag">Prova 2</span>
+              <h3>Accesso a Elicotterista</h3>
+              <p>
+                La prova di volo 2 valuta tempo dedicato, presenza e requisiti svolti. Le ronde richieste
+                devono essere effettuate esclusivamente con un Istruttore o superiore.
+              </p>
+            </article>
+            <article class="rule-card">
+              <span class="tag">Merryweather</span>
+              <h3>Addestramenti congiunti</h3>
+              <p>
+                Servono a prendere confidenza con la telecamera presente sull'elicottero e con la fune
+                per le operazioni di calata.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="gerarchia" class="regulation-section" data-section="gerarchia">
+          <div class="section-heading">
+            <span class="section-number">5</span>
+            <div>
+              <p class="eyebrow">Struttura reparto</p>
+              <h2>Gerarchia</h2>
+            </div>
+          </div>
+
+          <div class="rank-ladder" aria-label="Gerarchia del reparto elicotteristi">
+            <article><span>01</span><strong>Comandante Elicotterista</strong></article>
+            <article><span>02</span><strong>Vice Comandante Elicotterista</strong></article>
+            <article><span>03</span><strong>Gestore Elicotterista</strong></article>
+            <article><span>04</span><strong>Istruttore Elicotterista</strong></article>
+            <article><span>05</span><strong>Istruttore Elicotterista in Prova</strong></article>
+            <article><span>06</span><strong>Elicotterista Esperto</strong></article>
+            <article><span>07</span><strong>Elicotterista</strong></article>
+            <article><span>08</span><strong>Elicotterista in Prova</strong></article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>Portale Regolamento Elicotteristi</span>
+          <span>Documento operativo consultabile e stampabile.</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
